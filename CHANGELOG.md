@@ -39,6 +39,9 @@ what a consumer has to touch when it moves its pin.
   resolve. A /v1 pull-update POST answers with a /v1 `Location`; /vehicle/v1 unchanged.
   `pull_update::PULL_OP_PATH` is replaced by `pull_update::pull_op_path(tree)`, and
   `execute_pull_update` takes the request's op path (used as the authz `path`).
+- hsm (docs): the `link_b` module docs name the monotonic-counter ops (`0x28`, `0x29`), which
+  `serve` routes to the provider half beside the provisioning ops (`0x20..=0x27`). **Host-facing:**
+  none; docs only.
 
 ## v0.1.22 — QNX: loopback only for wired hostdevs, console follows serial_log
 
