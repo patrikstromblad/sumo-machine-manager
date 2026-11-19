@@ -50,6 +50,12 @@ what a consumer has to touch when it moves its pin.
   predates the op answers `NOT_SUPPORTED`, which a caller reads as unknown. `SimHsm` reports its
   slots as `Software`. **Host-facing:** none; a backend that keeps some keys in software overrides
   `slot_backing`, so its inventory stops implying hardware protection it does not have.
+- vhsm-proto: `HANDLE_SIL_AUTH_VER` (0x0010), `HANDLE_RPMB_HMAC` (0x0011) and `HANDLE_DEVICE_UUID`
+  (0x0013) reserve the host-only handles the platform's vhsmd serves inside the core range, so a
+  new core handle or slot cannot take their numbers (both registry tests say so). No sumo daemon
+  serves them, and the guest C header does not define them. vhsm-ssd's tests show that a guest
+  reaches no host-only handle, these three included, even under a policy that grants everything.
+  **Host-facing:** none.
 
 ## v0.1.22 — QNX: loopback only for wired hostdevs, console follows serial_log
 
