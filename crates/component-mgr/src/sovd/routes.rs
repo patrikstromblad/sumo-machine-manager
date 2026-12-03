@@ -2230,6 +2230,7 @@ mod tests {
                     has_certificate: true,
                     allowed_ops: None,
                     public_key: None,
+                    backing: machine_mgr::KeyBacking::Unknown,
                 }],
             })
         }
@@ -2329,7 +2330,7 @@ mod tests {
     /// The legacy keys body of [`ProvisionedHsm`], byte for byte as v0.1.35
     /// served it.
     #[cfg(feature = "legacy-tree")]
-    const LEGACY_KEYS: &str = r#"{"provisioned":true,"items":[{"id":"tls-identity","kind":"EC-P256","has_certificate":true,"allowed_ops":null,"public_key_der_base64":null}]}"#;
+    const LEGACY_KEYS: &str = r#"{"provisioned":true,"items":[{"id":"tls-identity","kind":"EC-P256","has_certificate":true,"allowed_ops":null,"public_key_der_base64":null,"backing":"unknown"}]}"#;
 
     /// The standard error body SOVDd answers `err` with.
     async fn error_answer(err: sovd_api::ApiError) -> (StatusCode, serde_json::Value) {
@@ -2350,6 +2351,7 @@ mod tests {
                 "has_certificate": true,
                 "allowed_ops": null,
                 "public_key_der_base64": null,
+                "backing": "unknown",
             }],
         });
         for node in [false, true] {
